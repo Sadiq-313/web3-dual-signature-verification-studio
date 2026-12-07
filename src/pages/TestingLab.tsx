@@ -201,26 +201,26 @@ export default function TestingLab() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white">
+        <h2 className="flex items-center gap-2 text-3xl font-bold text-slate-900 dark:text-white">
           <FlaskConical className="h-5 w-5 text-amber-500" /> Signature Testing Laboratory
         </h2>
-        <p className="mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
+        <p className="mt-1 max-w-2xl text-base text-slate-600 dark:text-slate-300">
           Eight tests, all executed with real cryptography — a fresh random lab wallet signs, then ethers.js
           recovery functions check the results. Nothing here is hardcoded.
         </p>
       </div>
 
-      <div className="flex items-start gap-2 rounded-2xl border border-blue-500/30 bg-blue-500/10 p-4 text-sm text-blue-800 dark:text-blue-200">
+      <div className="flex items-start gap-2 rounded-2xl border border-blue-500/30 bg-blue-500/10 p-6 text-base text-blue-800 dark:text-blue-200">
         <Info className="mt-0.5 h-4 w-4 shrink-0" />
         <span>
           <strong>Lab test wallet — not your wallet.</strong> The lab generates a brand-new random wallet in this
           page only, signs with it, and discards it. Your MetaMask wallet is never touched, and no signature is
-          ever sent anywhere. {labAddress && <span className="font-mono text-xs">Lab wallet: {labAddress}</span>}
+          ever sent anywhere. {labAddress && <span className="font-mono text-sm">Lab wallet: {labAddress}</span>}
         </span>
       </div>
 
       {error && (
-        <div className="flex items-start gap-2 rounded-2xl bg-red-500/10 p-4 text-sm font-medium text-red-600 ring-1 ring-red-500/30 dark:text-red-300">
+        <div className="flex items-start gap-2 rounded-2xl bg-red-500/10 p-6 text-base font-medium text-red-600 ring-1 ring-red-500/30 dark:text-red-300">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -230,13 +230,13 @@ export default function TestingLab() {
         <button
           onClick={runTests}
           disabled={isRunning}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-amber-500/25 hover:opacity-90 disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 px-5 py-2.5 text-base font-semibold text-white shadow-lg shadow-amber-500/25 hover:opacity-90 disabled:opacity-50"
         >
           {isRunning ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
           {isRunning ? 'Running tests…' : results.length > 0 ? 'Run all 8 tests again' : 'Run all 8 tests'}
         </button>
         {results.length > 0 && (
-          <span className={`rounded-full px-3 py-1.5 text-sm font-bold ${passedCount === 8 ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-amber-500/15 text-amber-600 dark:text-amber-300'}`}>
+          <span className={`rounded-full px-3 py-1.5 text-base font-bold ${passedCount === 8 ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-amber-500/15 text-amber-600 dark:text-amber-300'}`}>
             {passedCount} / 8 tests behaved as expected
           </span>
         )}
@@ -246,7 +246,7 @@ export default function TestingLab() {
         <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center dark:border-white/15">
           <FlaskConical className="mx-auto h-10 w-10 text-slate-400" />
           <p className="mt-3 font-medium text-slate-700 dark:text-slate-200">No test results yet</p>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-base text-slate-500 dark:text-slate-400">
             Click “Run all 8 tests” — each test signs with the lab wallet and verifies with real ethers.js functions.
           </p>
         </div>
@@ -255,7 +255,7 @@ export default function TestingLab() {
           {results.map((test) => (
             <div
               key={test.id}
-              className={`animate-fade-in rounded-2xl border p-4 ${
+              className={`animate-fade-in rounded-2xl border p-6 ${
                 test.passed
                   ? 'border-emerald-500/30 bg-emerald-500/5'
                   : 'border-red-500/30 bg-red-500/5'
@@ -272,16 +272,16 @@ export default function TestingLab() {
                     <h3 className="font-bold text-slate-900 dark:text-white">
                       Test {test.id}: {test.name}
                     </h3>
-                    <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${test.passed ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-red-500/15 text-red-600 dark:text-red-300'}`}>
+                    <span className={`rounded-full px-2 py-0.5 text-sm font-bold ${test.passed ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-red-500/15 text-red-600 dark:text-red-300'}`}>
                       {test.passed ? 'BEHAVED AS EXPECTED' : 'UNEXPECTED RESULT'}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                  <p className="mt-1 text-base text-slate-600 dark:text-slate-300">
                     Expected: <strong>{test.expected}</strong> · Actual: <strong>{test.actual}</strong>
                   </p>
-                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{test.explanation}</p>
+                  <p className="mt-1 text-base text-slate-600 dark:text-slate-300">{test.explanation}</p>
                   {test.recovered && (
-                    <p className="mt-1 break-all font-mono text-xs text-slate-500 dark:text-slate-400">
+                    <p className="mt-1 break-all font-mono text-sm text-slate-500 dark:text-slate-400">
                       Recovered: {test.recovered}
                     </p>
                   )}

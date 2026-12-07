@@ -78,10 +78,10 @@ export default function Verifier() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white">
+        <h2 className="flex items-center gap-2 text-3xl font-bold text-slate-900 dark:text-white">
           <ShieldCheck className="h-5 w-5 text-emerald-500" /> Signature Verifier
         </h2>
-        <p className="mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
+        <p className="mt-1 max-w-2xl text-base text-slate-600 dark:text-slate-300">
           Paste any signature and recover its signer cryptographically. A signature is valid only when recovery
           succeeds <em>and</em> the recovered address matches the expected signer — never just because it looks like hex.
         </p>
@@ -97,7 +97,7 @@ export default function Verifier() {
               setResult(null);
               setError(null);
             }}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition ${
+            className={`inline-flex items-center gap-2 rounded-lg px-5 py-3 text-base font-semibold transition ${
               mode === m
                 ? 'bg-white text-slate-900 shadow dark:bg-violet-600 dark:text-white'
                 : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
@@ -110,17 +110,17 @@ export default function Verifier() {
       </div>
 
       {error && (
-        <div className="flex items-start gap-2 rounded-2xl bg-red-500/10 p-4 text-sm font-medium text-red-600 ring-1 ring-red-500/30 dark:text-red-300">
+        <div className="flex items-start gap-2 rounded-2xl bg-red-500/10 p-6 text-base font-medium text-red-600 ring-1 ring-red-500/30 dark:text-red-300">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="space-y-4 rounded-2xl border border-white/10 bg-white/60 p-5 dark:bg-white/5">
+        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:bg-white/5">
           {mode === 'EIP-191' ? (
             <div>
-              <label htmlFor="verifier-message" className="mb-1.5 block text-sm font-semibold text-slate-900 dark:text-white">
+              <label htmlFor="verifier-message" className="mb-1.5 block text-base font-semibold text-slate-900 dark:text-white">
                 Original message <span className="font-normal text-slate-500">(exactly as signed — do not trim)</span>
               </label>
               <textarea
@@ -128,52 +128,52 @@ export default function Verifier() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 rows={5}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-mono text-sm dark:border-white/15 dark:bg-black/30 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-mono text-base dark:border-white/15 dark:bg-black/30 dark:text-white"
               />
             </div>
           ) : (
             <>
               <div>
-                <label htmlFor="verifier-domain" className="mb-1.5 block text-sm font-semibold text-slate-900 dark:text-white">Domain JSON</label>
+                <label htmlFor="verifier-domain" className="mb-1.5 block text-base font-semibold text-slate-900 dark:text-white">Domain JSON</label>
                 <textarea
                   id="verifier-domain"
                   value={domainJson}
                   onChange={(e) => setDomainJson(e.target.value)}
                   rows={4}
                   spellCheck={false}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-mono text-xs dark:border-white/15 dark:bg-black/30 dark:text-white"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-mono text-sm dark:border-white/15 dark:bg-black/30 dark:text-white"
                 />
               </div>
               <div>
-                <label htmlFor="verifier-types" className="mb-1.5 block text-sm font-semibold text-slate-900 dark:text-white">Types JSON</label>
+                <label htmlFor="verifier-types" className="mb-1.5 block text-base font-semibold text-slate-900 dark:text-white">Types JSON</label>
                 <textarea
                   id="verifier-types"
                   value={typesJson}
                   onChange={(e) => setTypesJson(e.target.value)}
                   rows={5}
                   spellCheck={false}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-mono text-xs dark:border-white/15 dark:bg-black/30 dark:text-white"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-mono text-sm dark:border-white/15 dark:bg-black/30 dark:text-white"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="verifier-primary" className="mb-1.5 block text-sm font-semibold text-slate-900 dark:text-white">Primary type</label>
+                  <label htmlFor="verifier-primary" className="mb-1.5 block text-base font-semibold text-slate-900 dark:text-white">Primary type</label>
                   <input
                     id="verifier-primary"
                     value={primaryType}
                     onChange={(e) => setPrimaryType(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-mono text-sm dark:border-white/15 dark:bg-black/30 dark:text-white"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-mono text-base dark:border-white/15 dark:bg-black/30 dark:text-white"
                   />
                 </div>
                 <div>
-                  <label htmlFor="verifier-msg-json" className="mb-1.5 block text-sm font-semibold text-slate-900 dark:text-white">Message JSON</label>
+                  <label htmlFor="verifier-msg-json" className="mb-1.5 block text-base font-semibold text-slate-900 dark:text-white">Message JSON</label>
                   <textarea
                     id="verifier-msg-json"
                     value={messageJson}
                     onChange={(e) => setMessageJson(e.target.value)}
                     rows={2}
                     spellCheck={false}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-mono text-xs dark:border-white/15 dark:bg-black/30 dark:text-white"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-mono text-sm dark:border-white/15 dark:bg-black/30 dark:text-white"
                   />
                 </div>
               </div>
@@ -181,7 +181,7 @@ export default function Verifier() {
           )}
 
           <div>
-            <label htmlFor="verifier-signature" className="mb-1.5 block text-sm font-semibold text-slate-900 dark:text-white">Signature</label>
+            <label htmlFor="verifier-signature" className="mb-1.5 block text-base font-semibold text-slate-900 dark:text-white">Signature</label>
             <textarea
               id="verifier-signature"
               value={signature}
@@ -189,22 +189,22 @@ export default function Verifier() {
               rows={3}
               placeholder="0x…"
               spellCheck={false}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-mono text-xs dark:border-white/15 dark:bg-black/30 dark:text-white"
+              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-mono text-sm dark:border-white/15 dark:bg-black/30 dark:text-white"
             />
           </div>
 
           <div>
-            <label htmlFor="verifier-expected" className="mb-1.5 block text-sm font-semibold text-slate-900 dark:text-white">Expected signer address</label>
+            <label htmlFor="verifier-expected" className="mb-1.5 block text-base font-semibold text-slate-900 dark:text-white">Expected signer address</label>
             <input
               id="verifier-expected"
               value={expectedSigner}
               onChange={(e) => setExpectedSigner(e.target.value)}
               placeholder="0x…"
               spellCheck={false}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-mono text-sm dark:border-white/15 dark:bg-black/30 dark:text-white"
+              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-mono text-base dark:border-white/15 dark:bg-black/30 dark:text-white"
             />
             {expectedSigner && !isValidAddress(expectedSigner) && (
-              <p className="mt-1 text-xs font-medium text-red-500">Not a valid Ethereum address.</p>
+              <p className="mt-1 text-sm font-medium text-red-500">Not a valid Ethereum address.</p>
             )}
           </div>
 
@@ -212,19 +212,19 @@ export default function Verifier() {
             <button
               onClick={handleVerify}
               disabled={isVerifying || !signature}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-3 text-base font-semibold text-white shadow-lg shadow-emerald-500/25 hover:opacity-90 disabled:opacity-50"
             >
               {isVerifying ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />}
               Verify Signature
             </button>
             <button
               onClick={handleClear}
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50 dark:bg-white/10 dark:text-slate-200 dark:ring-white/15"
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-base font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50 dark:bg-white/10 dark:text-slate-200 dark:ring-white/15"
             >
               <Eraser className="h-4 w-4" /> Clear Form
             </button>
           </div>
-          <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+          <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">
             Uses <code className="font-mono">ethers.verifyMessage</code> for EIP-191 and{' '}
             <code className="font-mono">ethers.verifyTypedData</code> for EIP-712 — real ECDSA recovery, no wallet needed.
             Verification works fully offline; no wallet connection is required on this page.
@@ -238,7 +238,7 @@ export default function Verifier() {
             <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center dark:border-white/15">
               <ShieldCheck className="mx-auto h-10 w-10 text-slate-400" />
               <p className="mt-3 font-medium text-slate-700 dark:text-slate-200">Nothing verified yet</p>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-base text-slate-500 dark:text-slate-400">
                 Fill in the {mode} inputs and click Verify — the recovered signer will be compared with the expected signer.
               </p>
             </div>

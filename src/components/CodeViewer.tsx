@@ -22,19 +22,19 @@ export default function CodeViewer({ value, label, language = 'text', maxHeight 
 
   return (
     <div className="overflow-hidden rounded-xl bg-charcoal-950 ring-1 ring-white/10">
-      <div className="flex items-center justify-between border-b border-white/10 px-3 py-2">
-        <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+      <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
+        <span className="text-sm font-medium uppercase tracking-wider text-slate-400">
           {label ?? language}
         </span>
         <button
           onClick={handleCopy}
-          className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold text-slate-300 hover:bg-white/10"
+          className="inline-flex items-center gap-1 rounded-md px-4 py-3 text-sm font-semibold text-slate-300 hover:bg-white/10"
         >
           {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
           {copied ? 'Copied' : 'Copy'}
         </button>
       </div>
-      <pre className={`${maxHeight} overflow-auto p-3 font-mono text-xs leading-relaxed text-slate-200`}>
+      <pre className={`${maxHeight} overflow-auto p-4 font-mono text-sm leading-relaxed text-slate-200`}>
         <code>{value}</code>
       </pre>
     </div>

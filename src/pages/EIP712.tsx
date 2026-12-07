@@ -211,7 +211,7 @@ export default function EIP712({ wallet }: { wallet: UseWalletReturn }) {
     const onChange = (v: string) => setValues((prev) => ({ ...prev, [field.name]: v }));
     if (field.type === 'bool') {
       return (
-        <select value={value} onChange={(e) => onChange(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm dark:border-white/15 dark:bg-black/30 dark:text-white">
+        <select value={value} onChange={(e) => onChange(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base dark:border-white/15 dark:bg-black/30 dark:text-white">
           <option value="true">true</option>
           <option value="false">false</option>
         </select>
@@ -225,7 +225,7 @@ export default function EIP712({ wallet }: { wallet: UseWalletReturn }) {
           rows={2}
           placeholder={field.type.endsWith(']') ? '["a", "b"] or comma-separated values' : '{"field": "value"}'}
           spellCheck={false}
-          className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-mono text-sm dark:border-white/15 dark:bg-black/30 dark:text-white"
+          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-mono text-base dark:border-white/15 dark:bg-black/30 dark:text-white"
         />
       );
     }
@@ -235,7 +235,7 @@ export default function EIP712({ wallet }: { wallet: UseWalletReturn }) {
         onChange={(e) => onChange(e.target.value)}
         placeholder={`Enter ${field.type} value…`}
         spellCheck={false}
-        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-mono text-sm text-slate-900 dark:border-white/15 dark:bg-black/30 dark:text-white"
+        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-mono text-base text-slate-900 dark:border-white/15 dark:bg-black/30 dark:text-white"
       />
     );
   };
@@ -244,17 +244,17 @@ export default function EIP712({ wallet }: { wallet: UseWalletReturn }) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white">
+          <h2 className="flex items-center gap-2 text-3xl font-bold text-slate-900 dark:text-white">
             <Braces className="h-5 w-5 text-blue-500" /> EIP-712 Signer
           </h2>
-          <p className="mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
+          <p className="mt-1 max-w-2xl text-base text-slate-600 dark:text-slate-300">
             Typed structured-data signing. MetaMask shows the data as a readable form — not an opaque hash —
             so you can verify exactly what you are signing. Changing the domain, chain ID, or any field changes the signature.
           </p>
         </div>
         <button
           onClick={() => (jsonMode ? applyJson() : openJsonMode())}
-          className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50 dark:bg-white/10 dark:text-slate-200 dark:ring-white/15"
+          className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-base font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50 dark:bg-white/10 dark:text-slate-200 dark:ring-white/15"
         >
           {jsonMode ? <Eye className="h-4 w-4" /> : <Code2 className="h-4 w-4" />}
           {jsonMode ? 'Apply JSON & return to editor' : 'Edit as JSON'}
@@ -264,13 +264,13 @@ export default function EIP712({ wallet }: { wallet: UseWalletReturn }) {
       <WalletConnect wallet={wallet} />
 
       {error && (
-        <div className="flex items-start gap-2 rounded-2xl bg-red-500/10 p-4 text-sm font-medium text-red-600 ring-1 ring-red-500/30 dark:text-red-300">
+        <div className="flex items-start gap-2 rounded-2xl bg-red-500/10 p-6 text-base font-medium text-red-600 ring-1 ring-red-500/30 dark:text-red-300">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
       {jsonError && (
-        <div className="flex items-start gap-2 rounded-2xl bg-red-500/10 p-4 text-sm font-medium text-red-600 ring-1 ring-red-500/30 dark:text-red-300">
+        <div className="flex items-start gap-2 rounded-2xl bg-red-500/10 p-6 text-base font-medium text-red-600 ring-1 ring-red-500/30 dark:text-red-300">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{jsonError}</span>
         </div>
@@ -284,13 +284,13 @@ export default function EIP712({ wallet }: { wallet: UseWalletReturn }) {
             { label: 'Message JSON', value: jsonValue, set: setJsonValue },
           ].map((box) => (
             <div key={box.label}>
-              <label className="mb-1.5 block text-sm font-semibold text-slate-900 dark:text-white">{box.label}</label>
+              <label className="mb-1.5 block text-base font-semibold text-slate-900 dark:text-white">{box.label}</label>
               <textarea
                 value={box.value}
                 onChange={(e) => box.set(e.target.value)}
                 rows={14}
                 spellCheck={false}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-mono text-xs dark:border-white/15 dark:bg-black/30 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-mono text-sm dark:border-white/15 dark:bg-black/30 dark:text-white"
               />
             </div>
           ))}
@@ -299,35 +299,35 @@ export default function EIP712({ wallet }: { wallet: UseWalletReturn }) {
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Left: domain + message values */}
           <div className="space-y-4">
-            <div className="rounded-2xl border border-white/10 bg-white/60 p-5 dark:bg-white/5">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:bg-white/5">
               <h3 className="mb-3 font-bold text-slate-900 dark:text-white">Domain</h3>
               <div className="space-y-3">
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">Name</label>
-                    <input value={domain.name} onChange={(e) => setDomain({ ...domain, name: e.target.value })} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-white/15 dark:bg-black/30 dark:text-white" />
+                    <label className="mb-1 block text-sm font-semibold text-slate-600 dark:text-slate-300">Name</label>
+                    <input value={domain.name} onChange={(e) => setDomain({ ...domain, name: e.target.value })} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base dark:border-white/15 dark:bg-black/30 dark:text-white" />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">Version</label>
-                    <input value={domain.version} onChange={(e) => setDomain({ ...domain, version: e.target.value })} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-white/15 dark:bg-black/30 dark:text-white" />
+                    <label className="mb-1 block text-sm font-semibold text-slate-600 dark:text-slate-300">Version</label>
+                    <input value={domain.version} onChange={(e) => setDomain({ ...domain, version: e.target.value })} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base dark:border-white/15 dark:bg-black/30 dark:text-white" />
                   </div>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">Chain ID</label>
+                  <label className="mb-1 block text-sm font-semibold text-slate-600 dark:text-slate-300">Chain ID</label>
                   <div className="flex gap-2">
                     <input
                       type="number"
                       min={1}
                       value={domain.chainId}
                       onChange={(e) => setDomain({ ...domain, chainId: Number(e.target.value) })}
-                      className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-white/15 dark:bg-black/30 dark:text-white"
+                      className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base dark:border-white/15 dark:bg-black/30 dark:text-white"
                     />
                     <div className="flex shrink-0 flex-wrap gap-1">
                       {CHAIN_PRESETS.map((c) => (
                         <button
                           key={c}
                           onClick={() => setDomain({ ...domain, chainId: c })}
-                          className={`rounded-lg px-2 py-1 text-xs font-semibold ring-1 ${domain.chainId === c ? 'bg-violet-600 text-white ring-violet-600' : 'bg-white text-slate-600 ring-slate-300 dark:bg-white/10 dark:text-slate-300 dark:ring-white/15'}`}
+                          className={`rounded-lg px-4 py-3 text-sm font-semibold ring-1 ${domain.chainId === c ? 'bg-violet-600 text-white ring-violet-600' : 'bg-white text-slate-600 ring-slate-300 dark:bg-white/10 dark:text-slate-300 dark:ring-white/15'}`}
                         >
                           {c}
                         </button>
@@ -335,35 +335,35 @@ export default function EIP712({ wallet }: { wallet: UseWalletReturn }) {
                     </div>
                   </div>
                   {wallet.chainId !== null && wallet.chainId !== domain.chainId && (
-                    <p className="mt-1 text-xs font-medium text-amber-600 dark:text-amber-400">
+                    <p className="mt-1 text-sm font-medium text-amber-600 dark:text-amber-400">
                       Wallet is on chain {wallet.chainId} but the domain says {domain.chainId}. The signature will still be created,
                       but a verifier expecting chain {wallet.chainId} would reject it — update the domain chain ID to match.
                     </p>
                   )}
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">Verifying contract <span className="font-normal">(optional)</span></label>
+                  <label className="mb-1 block text-sm font-semibold text-slate-600 dark:text-slate-300">Verifying contract <span className="font-normal">(optional)</span></label>
                   <input
                     value={domain.verifyingContract ?? ''}
                     onChange={(e) => setDomain({ ...domain, verifyingContract: e.target.value })}
                     placeholder="0x… (leave empty for no contract)"
                     spellCheck={false}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-sm dark:border-white/15 dark:bg-black/30 dark:text-white"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-mono text-base dark:border-white/15 dark:bg-black/30 dark:text-white"
                   />
                   {domain.verifyingContract && !isValidAddress(domain.verifyingContract) && (
-                    <p className="mt-1 text-xs font-medium text-red-500">Not a valid Ethereum address.</p>
+                    <p className="mt-1 text-sm font-medium text-red-500">Not a valid Ethereum address.</p>
                   )}
                 </div>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/60 p-5 dark:bg-white/5">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:bg-white/5">
               <div className="mb-3 flex items-center justify-between">
                 <h3 className="font-bold text-slate-900 dark:text-white">Message — {primaryType}</h3>
                 <select
                   value={primaryType}
                   onChange={(e) => setPrimaryType(e.target.value)}
-                  className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm dark:border-white/15 dark:bg-black/30 dark:text-white"
+                  className="rounded-lg border border-slate-300 bg-white px-4 py-3 text-base dark:border-white/15 dark:bg-black/30 dark:text-white"
                   aria-label="Primary type"
                 >
                   {Object.keys(types).map((t) => (
@@ -374,32 +374,32 @@ export default function EIP712({ wallet }: { wallet: UseWalletReturn }) {
               <div className="space-y-3">
                 {primaryFields.map((field) => (
                   <div key={field.name}>
-                    <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <label className="mb-1 block text-sm font-semibold text-slate-600 dark:text-slate-300">
                       {field.name} <span className="font-mono font-normal text-violet-600 dark:text-violet-300">{field.type}</span>
                     </label>
                     {renderFieldInput(field)}
                   </div>
                 ))}
-                {primaryFields.length === 0 && <p className="text-sm text-slate-500">This type has no fields yet — add some in the type editor.</p>}
+                {primaryFields.length === 0 && <p className="text-base text-slate-500">This type has no fields yet — add some in the type editor.</p>}
               </div>
               <div className="mt-4">
-                <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">Expected signer address</label>
+                <label className="mb-1 block text-sm font-semibold text-slate-600 dark:text-slate-300">Expected signer address</label>
                 <input
                   value={expectedSigner}
                   onChange={(e) => setExpectedSigner(e.target.value)}
                   placeholder="0x…"
                   spellCheck={false}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-sm dark:border-white/15 dark:bg-black/30 dark:text-white"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-mono text-base dark:border-white/15 dark:bg-black/30 dark:text-white"
                 />
                 {expectedSigner && !isValidAddress(expectedSigner) && (
-                  <p className="mt-1 text-xs font-medium text-red-500">Not a valid Ethereum address.</p>
+                  <p className="mt-1 text-sm font-medium text-red-500">Not a valid Ethereum address.</p>
                 )}
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
                 <button
                   onClick={handleSign}
                   disabled={isSigning || !wallet.isConnected || validationErrors.length > 0}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 hover:opacity-90 disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-5 py-3 text-base font-semibold text-white shadow-lg shadow-blue-500/25 hover:opacity-90 disabled:opacity-50"
                 >
                   {isSigning ? <Loader2 className="h-4 w-4 animate-spin" /> : <Braces className="h-4 w-4" />}
                   {isSigning ? 'Waiting for MetaMask…' : 'Sign Typed Data'}
@@ -407,13 +407,13 @@ export default function EIP712({ wallet }: { wallet: UseWalletReturn }) {
                 <button
                   onClick={handleVerifyAgain}
                   disabled={!signature}
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-base font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
                 >
                   <ShieldCheck className="h-4 w-4" /> Verify Again
                 </button>
               </div>
               {validationErrors.length > 0 && (
-                <ul className="mt-3 space-y-1 rounded-xl bg-amber-500/10 p-3 text-xs text-amber-700 ring-1 ring-amber-500/30 dark:text-amber-300">
+                <ul className="mt-3 space-y-1 rounded-xl bg-amber-500/10 p-4 text-sm text-amber-700 ring-1 ring-amber-500/30 dark:text-amber-300">
                   {validationErrors.map((err) => (
                     <li key={err}>• {err}</li>
                   ))}
@@ -424,14 +424,14 @@ export default function EIP712({ wallet }: { wallet: UseWalletReturn }) {
 
           {/* Right: type definitions + preview */}
           <div className="space-y-4">
-            <div className="rounded-2xl border border-white/10 bg-white/60 p-5 dark:bg-white/5">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:bg-white/5">
               <h3 className="mb-3 font-bold text-slate-900 dark:text-white">Type definitions</h3>
               <div className="space-y-4">
                 {Object.entries(types).map(([typeName, fields]) => (
-                  <div key={typeName} className="rounded-xl border border-slate-200 p-3 dark:border-white/10">
+                  <div key={typeName} className="rounded-xl border border-slate-200 p-4 dark:border-slate-200">
                     <div className="mb-2 flex items-center justify-between">
-                      <span className="font-mono text-sm font-bold text-slate-900 dark:text-white">
-                        {typeName} {typeName === primaryType && <span className="ml-1 rounded bg-violet-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-violet-600 dark:text-violet-300">PRIMARY</span>}
+                      <span className="font-mono text-base font-bold text-slate-900 dark:text-white">
+                        {typeName} {typeName === primaryType && <span className="ml-1 rounded bg-violet-500/15 px-1.5 py-0.5 text-sm font-semibold text-violet-600 dark:text-violet-300">PRIMARY</span>}
                       </span>
                       <button onClick={() => removeType(typeName)} className="rounded-lg p-1.5 text-red-500 hover:bg-red-500/10" title={`Remove type ${typeName}`}>
                         <Trash2 className="h-4 w-4" />
@@ -443,12 +443,12 @@ export default function EIP712({ wallet }: { wallet: UseWalletReturn }) {
                           value={field.name}
                           onChange={(e) => updateFieldType(typeName, i, { name: e.target.value })}
                           placeholder="field name"
-                          className="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 font-mono text-xs dark:border-white/15 dark:bg-black/30 dark:text-white"
+                          className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 font-mono text-sm dark:border-white/15 dark:bg-black/30 dark:text-white"
                         />
                         <select
                           value={SUPPORTED_SOLIDITY_TYPES.includes(field.type as never) || field.type.endsWith('[]') ? field.type : 'string'}
                           onChange={(e) => updateFieldType(typeName, i, { type: e.target.value })}
-                          className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs dark:border-white/15 dark:bg-black/30 dark:text-white"
+                          className="rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm dark:border-white/15 dark:bg-black/30 dark:text-white"
                         >
                           {[...SUPPORTED_SOLIDITY_TYPES, 'string[]', 'uint256[]', 'address[]'].map((t) => (
                             <option key={t} value={t}>{t}</option>
@@ -462,7 +462,7 @@ export default function EIP712({ wallet }: { wallet: UseWalletReturn }) {
                         </button>
                       </div>
                     ))}
-                    <button onClick={() => addField(typeName)} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-violet-600 hover:bg-violet-500/10 dark:text-violet-300">
+                    <button onClick={() => addField(typeName)} className="inline-flex items-center gap-1 rounded-lg px-4 py-3 text-sm font-semibold text-violet-600 hover:bg-violet-500/10 dark:text-violet-300">
                       <Plus className="h-3.5 w-3.5" /> Add field
                     </button>
                   </div>
@@ -473,19 +473,19 @@ export default function EIP712({ wallet }: { wallet: UseWalletReturn }) {
                   value={newTypeName}
                   onChange={(e) => setNewTypeName(e.target.value)}
                   placeholder="New type name, e.g. Person"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-white/15 dark:bg-black/30 dark:text-white"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base dark:border-white/15 dark:bg-black/30 dark:text-white"
                 />
-                <button onClick={addType} className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-violet-600 px-3 py-2 text-sm font-semibold text-white hover:bg-violet-700">
+                <button onClick={addType} className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-violet-600 px-4 py-3 text-base font-semibold text-white hover:bg-violet-700">
                   <Plus className="h-4 w-4" /> Add type
                 </button>
               </div>
-              <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
                 Supported: string, bool, address, uint8/16/32/256, int256, bytes32 — plus nested structs and arrays.
               </p>
             </div>
 
             <div>
-              <p className="mb-1.5 text-sm font-semibold text-slate-900 dark:text-white">Human-readable typed-data preview</p>
+              <p className="mb-1.5 text-base font-semibold text-slate-900 dark:text-white">Human-readable typed-data preview</p>
               <CodeViewer value={preview} label="EIP-712 typed data" maxHeight="max-h-80" />
             </div>
           </div>
@@ -501,7 +501,7 @@ export default function EIP712({ wallet }: { wallet: UseWalletReturn }) {
             <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center dark:border-white/15">
               <ShieldCheck className="mx-auto h-10 w-10 text-slate-400" />
               <p className="mt-3 font-medium text-slate-700 dark:text-slate-200">No signature yet</p>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Fill in the domain, types, and message, then sign with MetaMask.</p>
+              <p className="mt-1 text-base text-slate-500 dark:text-slate-400">Fill in the domain, types, and message, then sign with MetaMask.</p>
             </div>
           )}
           {signature && (
@@ -513,31 +513,31 @@ export default function EIP712({ wallet }: { wallet: UseWalletReturn }) {
         <div>
           {analysis && (
             <ExpandableSection title="Signature Analysis — EIP-712 internals" defaultOpen>
-              <div className="space-y-4 text-sm">
+              <div className="space-y-4 text-base">
                 <div>
-                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Domain separator — keccak256 of the EIP712Domain struct</p>
+                  <p className="mb-1 text-sm font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Domain separator — keccak256 of the EIP712Domain struct</p>
                   <CodeViewer value={analysis.domainSeparator} label="domainSeparator" />
                 </div>
                 <div>
-                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Struct hash — keccak256 of the {analysis.primaryType} struct</p>
+                  <p className="mb-1 text-sm font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Struct hash — keccak256 of the {analysis.primaryType} struct</p>
                   <CodeViewer value={analysis.structHash} label="structHash" />
                 </div>
                 <div>
-                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Final EIP-712 digest — keccak256("\x19\x01" ‖ domainSeparator ‖ structHash)</p>
+                  <p className="mb-1 text-sm font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Final EIP-712 digest — keccak256("\x19\x01" ‖ domainSeparator ‖ structHash)</p>
                   <CodeViewer value={analysis.digest} label="digest" />
                 </div>
                 <div>
-                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Recovered signer</p>
+                  <p className="mb-1 text-sm font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Recovered signer</p>
                   <CodeViewer value={analysis.recoveredAddress} label="address" />
                 </div>
-                <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">
                   The <code className="font-mono">0x1901</code> prefix marks this as EIP-712 data — different from the EIP-191
                   personal-message prefix — so a signature for one standard cannot be replayed as the other.
                 </p>
               </div>
             </ExpandableSection>
           )}
-          <div className="mt-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-800 dark:text-amber-200">
+          <div className="mt-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-6 text-sm leading-relaxed text-amber-800 dark:text-amber-200">
             <strong>Replay safety is not automatic.</strong> EIP-712 only binds the signature to this domain
             (name, version, chainId, verifying contract). A verifier must still check the nonce, deadline, chain ID,
             and verifying contract — otherwise the same signature could be replayed elsewhere.

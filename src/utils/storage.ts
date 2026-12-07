@@ -45,11 +45,13 @@ export function clearHistory(): void {
 }
 
 export function loadTheme(): 'dark' | 'light' {
+  // Light is the default theme. Dark is used only when the user
+  // explicitly saved 'dark' with the theme toggle.
   try {
     const saved = localStorage.getItem(THEME_KEY);
-    return saved === 'light' ? 'light' : 'dark';
+    return saved === 'dark' ? 'dark' : 'light';
   } catch {
-    return 'dark';
+    return 'light';
   }
 }
 

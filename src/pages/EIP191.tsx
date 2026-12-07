@@ -104,12 +104,12 @@ export default function EIP191({ wallet }: { wallet: UseWalletReturn }) {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white">
+        <h2 className="flex items-center gap-2 text-3xl font-bold text-slate-900 dark:text-white">
           <PenLine className="h-5 w-5 text-violet-500" /> EIP-191 Signer
         </h2>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-base text-slate-600 dark:text-slate-300">
           Personal-message signing. Your message is prefixed with{' '}
-          <code className="rounded bg-slate-200 px-1 font-mono text-xs dark:bg-white/10">"\x19Ethereum Signed Message:\n" + length</code>{' '}
+          <code className="rounded bg-slate-200 px-1 font-mono text-sm dark:bg-white/10">"\x19Ethereum Signed Message:\n" + length</code>{' '}
           before hashing — MetaMask shows you exactly what you are signing.
         </p>
       </div>
@@ -117,7 +117,7 @@ export default function EIP191({ wallet }: { wallet: UseWalletReturn }) {
       <WalletConnect wallet={wallet} />
 
       {error && (
-        <div className="flex items-start gap-2 rounded-2xl bg-red-500/10 p-4 text-sm font-medium text-red-600 ring-1 ring-red-500/30 dark:text-red-300">
+        <div className="flex items-start gap-2 rounded-2xl bg-red-500/10 p-6 text-base font-medium text-red-600 ring-1 ring-red-500/30 dark:text-red-300">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -125,9 +125,9 @@ export default function EIP191({ wallet }: { wallet: UseWalletReturn }) {
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Form */}
-        <div className="space-y-4 rounded-2xl border border-white/10 bg-white/60 p-5 dark:bg-white/5">
+        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:bg-white/5">
           <div>
-            <label htmlFor="eip191-message" className="mb-1.5 block text-sm font-semibold text-slate-900 dark:text-white">
+            <label htmlFor="eip191-message" className="mb-1.5 block text-base font-semibold text-slate-900 dark:text-white">
               Message to sign
             </label>
             <textarea
@@ -136,15 +136,15 @@ export default function EIP191({ wallet }: { wallet: UseWalletReturn }) {
               onChange={(e) => setMessage(e.target.value)}
               rows={5}
               placeholder="Type the exact message you want to sign…"
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-mono text-sm text-slate-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 dark:border-white/15 dark:bg-black/30 dark:text-white"
+              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-mono text-base text-slate-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 dark:border-white/15 dark:bg-black/30 dark:text-white"
             />
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               {message.length} characters · {new TextEncoder().encode(message).length} bytes — preserved exactly, never trimmed.
             </p>
           </div>
 
           <div>
-            <label htmlFor="eip191-expected" className="mb-1.5 block text-sm font-semibold text-slate-900 dark:text-white">
+            <label htmlFor="eip191-expected" className="mb-1.5 block text-base font-semibold text-slate-900 dark:text-white">
               Expected signer address
             </label>
             <input
@@ -153,15 +153,15 @@ export default function EIP191({ wallet }: { wallet: UseWalletReturn }) {
               onChange={(e) => setExpectedSigner(e.target.value)}
               placeholder="0x…"
               spellCheck={false}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-mono text-sm text-slate-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 dark:border-white/15 dark:bg-black/30 dark:text-white"
+              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-mono text-base text-slate-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 dark:border-white/15 dark:bg-black/30 dark:text-white"
             />
             {expectedSigner && !isValidAddress(expectedSigner) && (
-              <p className="mt-1 text-xs font-medium text-red-500">Not a valid Ethereum address.</p>
+              <p className="mt-1 text-sm font-medium text-red-500">Not a valid Ethereum address.</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="eip191-signature" className="mb-1.5 block text-sm font-semibold text-slate-900 dark:text-white">
+            <label htmlFor="eip191-signature" className="mb-1.5 block text-base font-semibold text-slate-900 dark:text-white">
               Signature <span className="font-normal text-slate-500">(paste one to verify without signing)</span>
             </label>
             <textarea
@@ -171,7 +171,7 @@ export default function EIP191({ wallet }: { wallet: UseWalletReturn }) {
               rows={3}
               placeholder="0x… (appears here after signing)"
               spellCheck={false}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 font-mono text-xs text-slate-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 dark:border-white/15 dark:bg-black/30 dark:text-white"
+              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-mono text-sm text-slate-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 dark:border-white/15 dark:bg-black/30 dark:text-white"
             />
           </div>
 
@@ -179,7 +179,7 @@ export default function EIP191({ wallet }: { wallet: UseWalletReturn }) {
             <button
               onClick={handleSign}
               disabled={isSigning || !wallet.isConnected}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-500/25 hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-5 py-3 text-base font-semibold text-white shadow-lg shadow-violet-500/25 hover:opacity-90 disabled:opacity-50"
             >
               {isSigning ? <Loader2 className="h-4 w-4 animate-spin" /> : <PenLine className="h-4 w-4" />}
               {isSigning ? 'Waiting for MetaMask…' : 'Sign Message'}
@@ -187,26 +187,26 @@ export default function EIP191({ wallet }: { wallet: UseWalletReturn }) {
             <button
               onClick={handleVerify}
               disabled={isVerifying || !signature}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-base font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
             >
               <ShieldCheck className="h-4 w-4" /> Verify Signature
             </button>
             <button
               onClick={handleCopyMessage}
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50 dark:bg-white/10 dark:text-slate-200 dark:ring-white/15"
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-base font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50 dark:bg-white/10 dark:text-slate-200 dark:ring-white/15"
             >
               {copiedMsg ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
               {copiedMsg ? 'Copied!' : 'Copy Message'}
             </button>
             <button
               onClick={handleClear}
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50 dark:bg-white/10 dark:text-slate-200 dark:ring-white/15"
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-base font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50 dark:bg-white/10 dark:text-slate-200 dark:ring-white/15"
             >
               <Eraser className="h-4 w-4" /> Clear Form
             </button>
           </div>
           {!wallet.isConnected && (
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-slate-500 dark:text-slate-400">
               The Sign button is disabled until a wallet is connected — the app never pretends to sign without one.
             </p>
           )}
@@ -220,7 +220,7 @@ export default function EIP191({ wallet }: { wallet: UseWalletReturn }) {
             <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center dark:border-white/15">
               <ShieldCheck className="mx-auto h-10 w-10 text-slate-400" />
               <p className="mt-3 font-medium text-slate-700 dark:text-slate-200">No signature yet</p>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-base text-slate-500 dark:text-slate-400">
                 Sign the message above, or paste an existing signature and click Verify.
               </p>
             </div>
@@ -228,30 +228,30 @@ export default function EIP191({ wallet }: { wallet: UseWalletReturn }) {
 
           {analysis && (
             <ExpandableSection title="Signature Analysis — EIP-191 internals">
-              <div className="space-y-4 text-sm">
+              <div className="space-y-4 text-base">
                 <div>
-                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Original message (exact)</p>
+                  <p className="mb-1 text-sm font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Original message (exact)</p>
                   <CodeViewer value={analysis.originalMessage} label="message" />
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
-                    <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">EIP-191 prefix</p>
+                    <p className="mb-1 text-sm font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">EIP-191 prefix</p>
                     <CodeViewer value={analysis.prefix} label="prefix" />
                   </div>
                   <div>
-                    <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Message hash (keccak-256 of prefixed message)</p>
+                    <p className="mb-1 text-sm font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Message hash (keccak-256 of prefixed message)</p>
                     <CodeViewer value={analysis.messageHash} label="hashMessage" />
                   </div>
                 </div>
                 <div>
-                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Prefixed message (hex)</p>
+                  <p className="mb-1 text-sm font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Prefixed message (hex)</p>
                   <CodeViewer value={analysis.prefixedHex} label="prefixed bytes" />
                 </div>
                 <div>
-                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Recovered signer</p>
+                  <p className="mb-1 text-sm font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Recovered signer</p>
                   <CodeViewer value={analysis.recoveredAddress} label="address" />
                 </div>
-                <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">
                   The hash is keccak-256 over <code className="font-mono">"\x19Ethereum Signed Message:\n" + len + message</code>.
                   The <code className="font-mono">\x19</code> byte prevents a signed message from ever being mistaken for a real transaction.
                 </p>

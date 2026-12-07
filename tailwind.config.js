@@ -5,6 +5,11 @@ export default {
   theme: {
     extend: {
       colors: {
+        paper: {
+          DEFAULT: '#f4f6fb',
+          100: '#eef1f8',
+          200: '#e2e8f0',
+        },
         charcoal: {
           950: '#0a0a0f',
           900: '#12121a',

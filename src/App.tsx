@@ -39,7 +39,7 @@ export default function App() {
   const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 dark:bg-charcoal-950 dark:text-slate-100">
+    <div className="min-h-screen bg-paper bg-gradient-to-b from-white via-slate-50 to-indigo-50/60 text-slate-900 dark:bg-charcoal-950 dark:bg-none dark:text-slate-100">
       <Sidebar
         page={page}
         onNavigate={setPage}
@@ -56,7 +56,7 @@ export default function App() {
           onOpenSidebar={() => setMobileOpen(true)}
           pageTitle={PAGE_TITLES[page]}
         />
-        <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6">
+        <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-8">
           <div key={page} className="animate-fade-in">
             {page === 'dashboard' && <Dashboard wallet={wallet} onNavigate={setPage} />}
             {page === 'eip191' && <EIP191 wallet={wallet} />}
@@ -66,7 +66,7 @@ export default function App() {
             {page === 'history' && <History />}
             {page === 'docs' && <Documentation />}
           </div>
-          <footer className="mt-10 border-t border-slate-200 pt-4 pb-2 text-center text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
+          <footer className="mt-10 border-t border-slate-200 pt-4 pb-2 text-center text-sm text-slate-500 dark:border-slate-200 dark:text-slate-400">
             Dual Signature Verification Studio · EIP-191 &amp; EIP-712 · Signatures are off-chain proofs — they are
             not transactions and cost no gas. · Never share your private key or seed phrase. ·{' '}
             {NAV_ITEMS.length} sections · Built with React, Vite, TypeScript, Tailwind CSS &amp; ethers.js v6.

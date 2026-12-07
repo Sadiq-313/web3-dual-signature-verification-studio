@@ -86,10 +86,10 @@ export default function Documentation() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white">
+        <h2 className="flex items-center gap-2 text-3xl font-bold text-slate-900 dark:text-white">
           <BookOpen className="h-5 w-5 text-violet-500" /> Documentation
         </h2>
-        <p className="mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
+        <p className="mt-1 max-w-2xl text-base text-slate-600 dark:text-slate-300">
           Plain-language explanations of every concept this studio uses — from EIPs and hashing to nonces and replay attacks.
         </p>
       </div>
@@ -98,7 +98,7 @@ export default function Documentation() {
         {SECTIONS.map((section, i) => {
           const open = openIndex === i;
           return (
-            <div key={section.title} className="overflow-hidden rounded-2xl border border-white/10 bg-white/60 dark:bg-white/5">
+            <div key={section.title} className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:bg-white/5">
               <button
                 onClick={() => setOpenIndex(open ? null : i)}
                 className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left"
@@ -107,8 +107,8 @@ export default function Documentation() {
                 {open ? <ChevronUp className="h-4 w-4 shrink-0 text-slate-500" /> : <ChevronDown className="h-4 w-4 shrink-0 text-slate-500" />}
               </button>
               {open && (
-                <div className="border-t border-white/10 px-5 py-4">
-                  <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{section.body}</p>
+                <div className="border-t border-slate-200 px-5 py-4">
+                  <p className="text-base leading-relaxed text-slate-600 dark:text-slate-300">{section.body}</p>
                   {section.example && (
                     <div className="mt-3">
                       <CodeViewer value={section.example} label={section.exampleLabel ?? 'Example'} />

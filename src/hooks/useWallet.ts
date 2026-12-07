@@ -47,9 +47,13 @@ export function useWallet(): UseWalletReturn {
     }
   }, []);
 
+  // IMPORTANT: the wallet is NEVER connected automatically. Nothing here
+  // calls eth_accounts / getConnectedAccount on mount — the wallet stays
+  // disconnected until the user explicitly clicks a Connect button, which
+  // calls connect(). The listeners below only react to changes the user
+  // makes in MetaMask itself; they do not initiate a connection.
   useEffect(() => {
     mountedRef.current = true;
-    void refresh();
 
     const eth = getEthereum();
     if (!eth?.on) return;
@@ -80,7 +84,7 @@ export function useWallet(): UseWalletReturn {
       eth.removeListener?.('accountsChanged', handleAccountsChanged);
       eth.removeListener?.('chainChanged', handleChainChanged);
     };
-  }, [refresh]);
+  }, []);
 
   const connect = useCallback(async () => {
     setState((s) => ({ ...s, isConnecting: true, error: null }));

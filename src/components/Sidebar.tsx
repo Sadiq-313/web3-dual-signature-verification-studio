@@ -50,7 +50,7 @@ export default function Sidebar({ page, onNavigate, collapsed, onToggleCollapsed
         />
       )}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex flex-col border-r border-white/10 bg-charcoal-900/95 backdrop-blur transition-all duration-300 dark:bg-charcoal-900/95 bg-white ${
+        className={`fixed inset-y-0 left-0 z-40 flex flex-col border-r border-slate-200 bg-white shadow-xl shadow-slate-900/5 backdrop-blur transition-all duration-300 dark:border-white/10 dark:bg-charcoal-900/95 dark:shadow-none ${
           collapsed ? 'w-[72px]' : 'w-64'
         } ${mobileOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}
       >
@@ -60,13 +60,13 @@ export default function Sidebar({ page, onNavigate, collapsed, onToggleCollapsed
           </div>
           {!collapsed && (
             <div className="min-w-0">
-              <p className="truncate text-sm font-bold text-slate-900 dark:text-white">Dual Signature</p>
-              <p className="truncate text-xs text-slate-500 dark:text-slate-400">Verification Studio</p>
+              <p className="truncate text-lg font-bold text-slate-900 dark:text-white">Dual Signature</p>
+              <p className="truncate text-sm text-slate-500 dark:text-slate-400">Verification Studio</p>
             </div>
           )}
         </div>
 
-        <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-2">
+        <nav className="flex-1 space-y-1 overflow-y-auto px-4 py-3">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = page === item.id;
@@ -78,7 +78,7 @@ export default function Sidebar({ page, onNavigate, collapsed, onToggleCollapsed
                   onCloseMobile();
                 }}
                 title={collapsed ? item.label : undefined}
-                className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-all ${
+                className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-base transition-all ${
                   active
                     ? 'bg-gradient-to-r from-violet-500/20 to-blue-500/20 text-violet-700 dark:text-violet-200 ring-1 ring-violet-500/40'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-white'
@@ -88,7 +88,7 @@ export default function Sidebar({ page, onNavigate, collapsed, onToggleCollapsed
                 {!collapsed && (
                   <span className="min-w-0">
                     <span className="block truncate font-medium">{item.label}</span>
-                    <span className="block truncate text-[11px] opacity-70">{item.description}</span>
+                    <span className="block truncate text-sm opacity-70">{item.description}</span>
                   </span>
                 )}
               </button>
@@ -96,9 +96,9 @@ export default function Sidebar({ page, onNavigate, collapsed, onToggleCollapsed
           })}
         </nav>
 
-        <div className="border-t border-white/10 p-3">
+        <div className="border-t border-slate-200 p-4 dark:border-white/10">
           {!collapsed && (
-            <div className="mb-3 rounded-xl bg-violet-500/10 p-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400 ring-1 ring-violet-500/20">
+            <div className="mb-3 rounded-xl bg-violet-500/10 p-4 text-sm leading-relaxed text-slate-500 dark:text-slate-400 ring-1 ring-violet-500/20">
               <span className="font-semibold text-violet-600 dark:text-violet-300">Off-chain signatures.</span>
               <br />
               Signing is not a transaction — no gas, nothing is sent on-chain.
@@ -106,7 +106,7 @@ export default function Sidebar({ page, onNavigate, collapsed, onToggleCollapsed
           )}
           <button
             onClick={onToggleCollapsed}
-            className="hidden w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-white/5 lg:flex"
+            className="hidden w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-white/5 lg:flex"
           >
             {collapsed ? <ChevronsRight className="h-4 w-4" /> : <ChevronsLeft className="h-4 w-4" />}
             {!collapsed && 'Collapse'}
